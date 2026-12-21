@@ -1,0 +1,81 @@
+/* Styles only for the small static-preview disclosure; the redesign CSS is untouched. */
+.ly-preview-notice {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100vw - 24px);
+  padding: 6px 8px 6px 7px;
+  border: 1px solid rgba(18, 58, 82, .16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .9);
+  color: #173a4b;
+  box-shadow: 0 8px 28px rgba(20, 63, 88, .16);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  font: 500 12px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+  transform: translateX(-50%);
+  box-sizing: border-box;
+}
+
+.ly-preview-badge {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #173a4b;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+
+.ly-preview-compact { display: none; }
+
+.ly-preview-close {
+  flex: none;
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  opacity: .62;
+  font: 400 18px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.ly-preview-close:hover { background: rgba(23, 58, 75, .09); opacity: 1; }
+.ly-preview-close:focus-visible { outline: 2px solid #c6944a; outline-offset: 1px; opacity: 1; }
+
+html.ly-dark .ly-preview-notice {
+  border-color: rgba(231, 211, 173, .24);
+  background: rgba(12, 23, 34, .9);
+  color: #f3f1ec;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .34);
+}
+
+html.ly-dark .ly-preview-badge {
+  background: #e6c48e;
+  color: #17212b;
+}
+
+html.ly-dark .ly-preview-close:hover { background: rgba(255, 255, 255, .1); }
+
+@media (max-width: 640px) {
+  .ly-preview-notice { bottom: 9px; gap: 7px; font-size: 11px; }
+  .ly-preview-wide { display: none; }
+  .ly-preview-compact { display: inline; }
+  .ly-preview-badge { padding: 3px 8px; font-size: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ly-preview-notice { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
